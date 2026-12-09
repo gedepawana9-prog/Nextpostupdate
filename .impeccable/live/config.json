@@ -1,0 +1,9 @@
+{
+    "devCommand":  "npm run dev",
+    "commentSyntax":  "html",
+    "files":  [
+                  "public/index.html"
+              ],
+    "devUrl":  "http://localhost:3000",
+    "insertBefore":  "\u003c/head\u003e"
+}

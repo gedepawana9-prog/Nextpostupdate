@@ -1,0 +1,24 @@
+{
+  "name": "selfbot-dashboard",
+  "version": "1.0.0",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "axios": "^1.22.0",
+    "better-sqlite3": "^13.2.0",
+    "discord.js-selfbot-v13": "^3.7.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "session-file-store": "^1.5.0"
+  }
+}
