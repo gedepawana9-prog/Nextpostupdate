@@ -17,9 +17,11 @@ function success(message) { console.log(`✅ [${timestamp()}] ${message}`); }
 
 /**
  * Simpan 1 baris log pengiriman.
+ * @param {string} guildName   nama server (opsional, dari channel.guild.name)
+ * @param {string} channelName nama channel (opsional, dari channel.name)
  * @returns {boolean} true kalau INSERT berhasil (dipakai ChannelTask untuk verifikasi).
  */
-function logSend(channelId, status, detail = '', accountId = null, userId = null, message = '') {
+function logSend(channelId, status, detail = '', accountId = null, userId = null, message = '', guildName = null, channelName = null) {
   try {
     if (!channelId) {
       console.error('❌ logSend: channelId kosong, log tidak disimpan');
@@ -30,9 +32,10 @@ function logSend(channelId, status, detail = '', accountId = null, userId = null
       console.error(`⚠️  logSend: userId kosong untuk channel ${channelId} — log tidak akan terlihat di UI`);
     }
 
-    const info = db.prepare(`INSERT INTO logs (time, created_at, channel_id, account_id, user_id, status, detail, message)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
-      .run(timestamp(), localStamp(), channelId, accountId, userId, status, detail, message);
+    const info = db.prepare(`INSERT INTO logs (time, created_at, channel_id, guild_name, channel_name, account_id, user_id, status, detail, message)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(timestamp(), localStamp(), channelId, guildName || null, channelName || null,
+           accountId, userId, status, detail, message);
 
     if (!info || info.changes !== 1) {
       console.error(`❌ logSend: INSERT tidak mengubah baris (channel ${channelId})`);

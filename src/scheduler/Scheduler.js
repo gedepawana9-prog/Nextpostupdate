@@ -1,5 +1,6 @@
 const ChannelTask = require('./ChannelTask');
 const storage = require('../services/storage');
+const webhookLogger = require('../services/webhookLogger');
 
 class Scheduler {
   constructor() { this.tasks = new Map(); }
@@ -101,7 +102,8 @@ class Scheduler {
 
     return this.startTask({
       userId, accountId, token: acc.token, channelId: cfg.channel_id,
-      guildId: cfg.guild_id, message: cfg.message, interval: cfg.interval,
+      guildId: cfg.guild_id, guildName: cfg.guild_name, channelName: cfg.channel_name,
+      message: cfg.message, interval: cfg.interval,
       randomDelay: cfg.random_delay, lastSentAt: cfg.last_sent_at,
     });
   }
@@ -114,12 +116,63 @@ class Scheduler {
     return n;
   }
 
+  /**
+   * Kabari webhook bahwa bot offline karena server dimatikan.
+   * Satu notifikasi per akun (walaupun akun punya banyak channel), dikirim
+   * SEBELUM task dihentikan supaya tidak bentrok dengan state machine koneksi.
+   * @returns {number} jumlah akun yang dikabari
+   */
+  notifyOfflineAll(reason = 'Server dimatikan') {
+    const sudahDikirim = new Set();
+    let jumlah = 0;
+
+    for (const task of this.tasks.values()) {
+      if (!task.running || sudahDikirim.has(task.accountId)) continue;
+      sudahDikirim.add(task.accountId);
+      try {
+        webhookLogger.queueWebhook(task.userId, webhookLogger.offlineEmbed({
+          account: task.accountLabel(),
+          reason,
+        }));
+        jumlah++;
+      } catch (err) {
+        console.error(`[SCHEDULER] gagal antre notifikasi offline ${task.accountId}: ${err.message}`);
+      }
+    }
+
+    if (jumlah > 0) console.log(`[SCHEDULER] notifikasi offline diantrekan untuk ${jumlah} akun`);
+    return jumlah;
+  }
+
+  /**
+   * Matikan semua task dengan rapi (dipakai SIGINT/SIGTERM):
+   * 1. antre notifikasi offline, 2. stop semua task (lepas listener koneksi),
+   * 3. flush antrean webhook supaya notifikasi benar-benar terkirim.
+   */
+  async shutdown(reason = 'Server dimatikan') {
+    this.notifyOfflineAll(reason);
+
+    for (const task of this.tasks.values()) {
+      try { task.stop(); } catch (err) {
+        console.error(`[SCHEDULER] gagal stop task ${task.channelId}: ${err.message}`);
+      }
+    }
+
+    try {
+      await webhookLogger.flushAll();
+    } catch (err) {
+      console.error('[SCHEDULER] gagal flush webhook:', err.message);
+    }
+  }
+
   listTasks(userId) {
     const saved = db_tasks(userId);
     return saved.map(t => ({
       accountId: t.account_id,
       channelId: t.channel_id,
       guildId: t.guild_id,
+      guildName: t.guild_name || null,
+      channelName: t.channel_name || null,
       message: t.message,
       interval: t.interval,
       randomDelay: t.random_delay,
@@ -138,6 +191,7 @@ class Scheduler {
       const task = new ChannelTask({
         userId: cfg.user_id, accountId: cfg.account_id, token: acc.token,
         channelId: cfg.channel_id, guildId: cfg.guild_id,
+        guildName: cfg.guild_name, channelName: cfg.channel_name,
         message: cfg.message, interval: cfg.interval, randomDelay: cfg.random_delay,
         lastSentAt: cfg.last_sent_at,
       });

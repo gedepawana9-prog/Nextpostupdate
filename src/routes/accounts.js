@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const db = require('../db/database');
 const storage = require('../services/storage');
 const { validateToken, getGuilds, getChannels, getAccountStatus } = require('../services/discord');
 const scheduler = require('../scheduler/Scheduler');
@@ -29,11 +30,16 @@ router.get('/', (req, res) => {
     // token yang sudah ditandai invalid oleh cron dipaksa BANNED
     if (a.token_invalid === 1) status = 'invalid';
 
+    // Akun rental: token asli TIDAK dikirim ke user (hanya placeholder).
+    const isRental = a.is_rental === 1;
+
     return {
       id: a.id, username: a.username, tag: a.tag, avatar: a.avatar,
       addedAt: a.added_at,
-      tokenPreview: a.token.slice(0, 6) + '...' + a.token.slice(-4),
+      tokenPreview: isRental ? '•••••••• (Rental)' : a.token.slice(0, 6) + '...' + a.token.slice(-4),
       token_invalid: a.token_invalid || 0,
+      is_rental: isRental ? 1 : 0,
+      rentedUntil: isRental ? (a.rented_until || null) : null,
       status,
     };
   });
@@ -261,10 +267,43 @@ router.post('/scan/cancel/:sessionId', (req, res) => {
 // ===================== DELETE / GUILDS / CHANNELS =====================
 router.delete('/:id', (req, res) => {
   const userId = req.session.user.id;
-  if (!storage.getAccount(userId, req.params.id)) return res.status(404).json({ error: 'Akun tidak ditemukan' });
+  const acc = storage.getAccount(userId, req.params.id);
+  if (!acc) return res.status(404).json({ error: 'Akun tidak ditemukan' });
+
+  // Akun rental tidak boleh dihapus manual: stok baru dilepas saat sewa habis.
+  if (acc.is_rental === 1) {
+    return res.status(400).json({
+      error: 'Akun rental tidak bisa dihapus manual. Masa aktif berakhir otomatis sesuai tanggal sewa.'
+    });
+  }
+
   const stopped = scheduler.stopAllAccount(userId, req.params.id);
   storage.removeAccount(userId, req.params.id);
   res.json({ success: true, stopped });
+});
+
+// Tampilkan token akun rental (dengan log audit). User boleh melihat, tapi UI
+// default-nya menyembunyikan token supaya tidak tercatat di screenshot.
+router.post('/:id/reveal-token', (req, res) => {
+  const userId = req.session.user.id;
+  const acc = storage.getAccount(userId, req.params.id);
+  if (!acc) return res.status(404).json({ error: 'Akun tidak ditemukan' });
+
+  if (acc.is_rental !== 1) {
+    return res.json({ success: true, token: acc.token, rental: false });
+  }
+
+  db.prepare(`INSERT INTO audit_logs (actor_id, action, target_type, target_id, metadata)
+              VALUES (?, ?, ?, ?, ?)`)
+    .run(userId, 'reveal_rental_token', 'account', acc.id,
+         JSON.stringify({ rental_stock_id: acc.rental_stock_id || null, rented_until: acc.rented_until || null }));
+
+  res.json({
+    success: true,
+    token: acc.token,
+    rental: true,
+    warning: 'Token ini dipakai bersama sistem rental. Jangan dibagikan ke orang lain.',
+  });
 });
 
 router.get('/:id/guilds', async (req, res) => {

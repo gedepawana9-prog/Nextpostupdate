@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Selfbot Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 <!-- impeccable-live-start -->
 <script src="http://localhost:8400/live.js?token=b1b3de9d-78a1-4912-9c77-2bcec1ee67a7"></script>
@@ -53,33 +56,27 @@
       <div class="lp-features-grid">
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <h3>Instant Setup</h3>
-          <p>Connect your Discord accounts and start auto-posting in under 2 minutes. No complicated configuration needed.</p>
+          <h2>Instant Setup</h2><p>Connect your Discord accounts and start auto-posting in under 2 minutes. No complicated configuration needed.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
-          <h3>Token Safety</h3>
-          <p>Your Discord tokens are protected with end-to-end encryption and stored securely to prevent unauthorized access.</p>
+          <h2>Token Safety</h2><p>Your Discord tokens are protected with end-to-end encryption and stored securely to prevent unauthorized access.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <h3>Smart Scheduling</h3>
-          <p>Set custom intervals from minutes to hours. Our engine ensures your messages arrive exactly on time, every time.</p>
+          <h2>Smart Scheduling</h2><p>Set custom intervals from minutes to hours. Our engine ensures your messages arrive exactly on time, every time.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.739-8z"/></svg></div>
-          <h3>Unlimited Accounts</h3>
-          <p>No caps, no limits. Connect as many Discord accounts as you need and run them all simultaneously.</p>
+          <h2>Unlimited Accounts</h2><p>No caps, no limits. Connect as many Discord accounts as you need and run them all simultaneously.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-          <h3>Rich Media Support</h3>
-          <p>Send text, images, and GIFs. Craft the perfect message with full media support via integrated storage.</p>
+          <h2>Rich Media Support</h2><p>Send text, images, and GIFs. Craft the perfect message with full media support via integrated storage.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-          <h3>Real-Time Logs</h3>
-          <p>Monitor every message with detailed success and error logs. Never miss a beat with comprehensive reporting.</p>
+          <h2>Real-Time Logs</h2><p>Monitor every message with detailed success and error logs. Never miss a beat with comprehensive reporting.</p>
         </div>
       </div>
     </section>
@@ -114,6 +111,10 @@
           <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
           <span class="menu-label">Logs</span>
         </div>
+        <div class="menu-item" data-target="webhook">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/></svg>
+          <span class="menu-label">Webhook</span>
+        </div>
         <div class="menu-item" data-target="upgrade">
           <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span class="menu-label">Upgrade</span>
@@ -121,6 +122,10 @@
         <div class="menu-item hidden" data-target="admin" id="menuAdmin">
           <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           <span class="menu-label">Admin</span>
+        </div>
+        <div class="menu-item hidden" data-target="monitor" id="menuMonitor">
+          <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="menu-label">Monitor</span>
         </div>
         <div class="menu-item" data-target="chat">
           <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -134,7 +139,7 @@
           <span id="sidebarUsername">-</span>
           <span id="sidebarRole" class="plan">-</span>
         </div>
-        <button onclick="window.location.href='/api/auth/logout'" class="btn-secondary" style="padding: 4px 8px; font-size:11px;">Logout</button>
+        <button onclick="window.location.href='/api/auth/logout'" class="btn-secondary" style="padding: 5px 10px;">Logout</button>
       </div>
     </aside>
 
@@ -155,11 +160,11 @@
         </div>
         <div class="panels-grid">
           <div class="panel">
-            <div class="panel-header"><h3>Active Configurations</h3><span class="subtitle">Currently running auto-post jobs</span></div>
+            <div class="panel-header"><h2>Active Configurations</h2><span class="subtitle">Currently running auto-post jobs</span></div>
             <div id="dash-active-configs" class="empty-state">No active configurations</div>
           </div>
           <div class="panel">
-            <div class="panel-header"><h3>Recent Activity</h3><span class="subtitle">Latest auto-posting execution logs</span></div>
+            <div class="panel-header"><h2>Recent Activity</h2><span class="subtitle">Latest auto-posting execution logs</span></div>
             <div id="dash-recent-logs" class="empty-state">No activity yet</div>
           </div>
         </div>
@@ -168,22 +173,28 @@
       <!-- ============ ACCOUNTS ============ -->
       <div id="view-accounts" class="view hidden">
         <div class="page-header flex-between">
-          <div><h1>Discord Accounts</h1><p>Manage your connected Discord accounts for auto-posting.</p></div>
-          <button id="btnAddAccount" class="btn-primary" style="width: auto;">+ Add Account</button>
+          <div>          <h1>Discord Accounts</h1><p>Manage your connected Discord accounts for auto-posting.</p></div>
+          <div class="header-actions">
+            <button id="btnRentAccount" class="btn-secondary" style="width: auto;">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+              Rent Account
+            </button>
+            <button id="btnAddAccount" class="btn-primary" style="width: auto;">+ Add Account</button>
+          </div>
         </div>
 
         <!-- Form Add Account -->
         <div id="accountForm" class="panel hidden" style="margin-top: 20px;">
           <div class="flex-between" style="margin-bottom: 12px;">
-            <h3>Add New Account</h3>
-            <button id="btnBackAccount" class="btn-secondary" style="width: auto;">← Back</button>
+            <h2>Add New Account</h2>
+            <button id="btnBackAccount" class="btn-secondary" style="width: auto;"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>
           </div>
 
           <!-- Tabs -->
           <div class="acc-tabs">
-            <button class="acc-tab active" data-acc-tab="auto">⚡ Login Otomatis</button>
-            <button class="acc-tab" data-acc-tab="scan">📱 Scan QR</button>
-            <button class="acc-tab" data-acc-tab="manual">📋 Paste Token</button>
+            <button class="acc-tab active" data-acc-tab="auto"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg> Login Otomatis</button>
+            <button class="acc-tab" data-acc-tab="scan"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Scan QR</button>
+            <button class="acc-tab" data-acc-tab="manual"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Paste Token</button>
           </div>
 
           <!-- TAB 1: LOGIN OTOMATIS -->
@@ -197,17 +208,17 @@
                 <label>Password Discord</label>
                 <input type="password" id="autoPassword" placeholder="Password" autocomplete="current-password">
               </div>
-              <p class="subtitle" style="font-size: 12px; margin-top: 8px;">
-                🔒 Password hanya dikirim sekali via HTTPS &amp; tidak disimpan di server.
+              <p class="subtitle" style="font-size: 13px; margin-top: 8px;">
+                Password hanya dikirim sekali via HTTPS &amp; tidak disimpan di server.
                 Login via Google/Apple? Pakai tab <strong>Paste Token</strong>.
               </p>
               <p id="autoLoginStatus" class="error-msg"></p>
-              <button id="btnLoginAuto" class="btn-primary" style="margin-top: 8px;">⚡ Login &amp; Tambah Akun</button>
+              <button id="btnLoginAuto" class="btn-primary" style="margin-top: 8px;"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg> Login &amp; Tambah Akun</button>
             </div>
 
             <div id="mfaForm" class="hidden" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
-              <h4 style="font-size: 14px; margin-bottom: 10px;">🔐 Verifikasi 2FA</h4>
-              <p class="subtitle" style="font-size: 12px; margin-bottom: 10px;">
+              <h3 style="font-size: 14px; margin-bottom: 10px; display:flex; align-items:center; gap:8px; font-family:var(--font-mono); letter-spacing:.1em; text-transform:uppercase; color:var(--text-secondary);"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Verifikasi 2FA</h3>
+              <p class="subtitle" style="font-size: 13px; margin-bottom: 10px;">
                 Buka aplikasi authenticator / Discord mobile, masukkan kode 6 digit.
               </p>
               <div class="form-group">
@@ -215,8 +226,8 @@
                 <input type="text" id="mfaCode" maxlength="6" placeholder="000000" inputmode="numeric" pattern="\d{6}">
               </div>
               <p id="mfaStatus" class="error-msg"></p>
-              <button id="btnSubmitMfa" class="btn-primary">✓ Verifikasi</button>
-              <button id="btnBackMfa" class="btn-secondary" style="margin-top: 8px;">← Kembali</button>
+              <button id="btnSubmitMfa" class="btn-primary"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Verifikasi</button>
+              <button id="btnBackMfa" class="btn-secondary" style="margin-top: 8px;"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Kembali</button>
             </div>
           </div>
 
@@ -226,20 +237,20 @@
               <p class="subtitle" style="font-size: 13px; margin-bottom: 14px;">
                 Buka aplikasi <strong>Discord di HP</strong> → tab <em>Kamu</em> → ikon <strong>QR Scanner</strong> → arahkan ke QR di bawah.
               </p>
-              <button id="btnStartScan" class="btn-primary">📱 Generate QR Code</button>
+              <button id="btnStartScan" class="btn-primary"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg> Generate QR Code</button>
             </div>
 
             <div id="scanActive" class="hidden" style="text-align: center;">
               <div id="scanStatus" style="margin-bottom: 14px; font-size: 13px; color: var(--text-muted);">
-                ⏳ Menyiapkan QR...
+                Menyiapkan QR...
               </div>
               <div id="scanQrWrap" style="background: #0a0a0f; padding: 16px; border-radius: 12px; display: inline-block; border: 1px solid var(--border);">
                 <img id="scanQrImg" src="" alt="QR Code" style="display: block; width: 260px; height: 260px;">
               </div>
-              <p style="font-size: 11px; color: var(--text-muted); margin-top: 12px;">
+              <p style="font-size: 12px; color: var(--text-secondary); margin-top: 12px;">
                 QR berlaku ±2 menit. Jangan bagikan QR ke orang lain.
               </p>
-              <button id="btnCancelScan" class="btn-secondary" style="margin-top: 14px;">✕ Batalkan</button>
+              <button id="btnCancelScan" class="btn-secondary" style="margin-top: 14px;"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg> Batalkan</button>
             </div>
 
             <p id="scanError" class="error-msg"></p>
@@ -251,7 +262,7 @@
               <label>Discord User Token</label>
               <input type="password" id="newAccountToken" placeholder="Paste token here...">
             </div>
-            <p class="subtitle" style="font-size: 12px; margin-top: 8px;">
+            <p class="subtitle" style="font-size: 13px; margin-top: 8px;">
               F12 → Network → klik sembarang request → Request Headers → cari <code>authorization</code>.
             </p>
             <p id="addAccountStatus" class="error-msg"></p>
@@ -265,14 +276,14 @@
       <!-- ============ CONFIGURATIONS ============ -->
       <div id="view-configs" class="view hidden">
         <div class="page-header flex-between">
-          <div><h1>Posting Configurations</h1><p>Set up and manage your auto-posting schedules.</p></div>
+          <div>          <h1>Posting Configurations</h1><p>Set up and manage your auto-posting schedules.</p></div>
           <button id="btnNewConfig" class="btn-primary" style="width: auto;">+ New Configuration</button>
         </div>
 
         <div id="configForm" class="panel hidden" style="margin-top: 20px;">
           <div class="flex-between" style="margin-bottom: 12px;">
-            <h3 id="configFormTitle">Create Configuration</h3>
-            <button id="btnBackConfig" class="btn-secondary" style="width: auto;">← Back</button>
+            <h2 id="configFormTitle">Create Configuration</h3>
+            <button id="btnBackConfig" class="btn-secondary" style="width: auto;"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Back</button>
           </div>
           <div class="form-row">
             <div class="form-group">
@@ -319,7 +330,7 @@
       <div id="view-logs" class="view hidden">
         <div class="page-header flex-between">
           <div>
-            <h1>Activity Logs</h1>
+          <h1>Activity Logs</h1>
             <p id="logFilterNote">Showing latest execution logs.</p>
           </div>
           <div class="log-controls">
@@ -330,7 +341,7 @@
         <div class="panel">
           <div class="table-scroll">
             <table class="log-table">
-              <thead><tr><th>Status</th><th>Account</th><th>Channel ID</th><th>Time</th><th>Details</th></tr></thead>
+              <thead><tr><th>Status</th><th>Account</th><th>Target (Server / Channel)</th><th>Time</th><th>Details</th></tr></thead>
               <tbody id="logTableBody"><tr><td colspan="5" class="table-empty">No logs found</td></tr></tbody>
             </table>
           </div>
@@ -350,21 +361,88 @@
             <div class="step"><span class="step-num">3</span> Tunggu Approve Admin</div>
           </div>
 
+          <div class="plan-section">
+            <h2 class="panel-subtitle">Pilih paket</h2>
+            <div id="planCards" class="plan-grid"></div>
+            <p id="trialNote" class="subtitle hidden"></p>
+          </div>
+
           <div id="upgradeInfo" class="upgrade-info"></div>
 
           <!-- ⭐ FITUR A: order dibuat HANYA setelah tombol ini diklik -->
           <button id="btnCreateOrder" class="btn-primary">Buat Pesanan</button>
 
           <div id="upgradeForm" class="hidden upgrade-form">
+            <!-- QRIS dinamis: nominal otomatis terisi di m-banking -->
+            <div id="payBox" class="pay-box hidden">
+              <div class="pay-qr-wrap">
+                <img id="payQr" class="pay-qr" alt="QRIS dinamis">
+              </div>
+              <div class="pay-meta">
+                <p class="pay-label">Nominal transfer (harus tepat)</p>
+                <p id="payNominal" class="pay-nominal mono">Rp 0</p>
+                <p id="payPlanLabel" class="pay-plan mono"></p>
+                <p id="payOrderId" class="pay-order mono"></p>
+                <p class="subtitle">Scan QRIS di m-banking — nominal sudah terisi otomatis. Transfer <b>tepat sampai 3 digit terakhir</b> supaya sistem bisa memverifikasi.</p>
+              </div>
+            </div>
+
             <div class="form-group">
               <label>Bukti Transfer (gambar, maks 5MB)</label>
               <input type="file" id="proofFile" accept="image/*">
             </div>
             <button id="btnUploadProof" class="btn-primary">Upload Bukti Transfer</button>
+            <div id="ocrLoading" class="ocr-loading hidden">
+              <span class="ocr-spinner" aria-hidden="true"></span>
+              <span>Memindai bukti pembayaran (OCR) — butuh 3-5 detik...</span>
+            </div>
             <p id="upgradeStatus" class="error-msg"></p>
+
+            <div class="admin-note">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;vertical-align:-2px"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Sudah upload bukti? Chat admin supaya lebih cepat dibalas di WhatsApp
+                <a class="inline-link" href="https://wa.me/6282146130963" target="_blank" rel="noopener">082146130963</a>.
+                Jika 5 menit belum mendapat role, langsung hubungi admin lewat WhatsApp.</span>
+            </div>
           </div>
 
+          <!-- Nota digital (diisi renderReceipt setelah pembayaran LUNAS) -->
+          <div id="receiptContainer" class="hidden"></div>
+
           <div id="myOrders" class="orders-list"></div>
+        </div>
+      </div>
+
+      <!-- ============ WEBHOOK ============ -->
+      <div id="view-webhook" class="view hidden">
+        <div class="page-header">
+          <h1>Discord Webhook</h1>
+          <p>Terima notifikasi setiap posting di channel Discord pribadimu.</p>
+        </div>
+
+        <div class="panel webhook-panel">
+          <div id="webhookViewerNotice" class="hidden panel-notice">
+            <h2 class="panel-h2">Webhook hanya untuk Member</h2>
+            <p class="subtitle">Upgrade paket untuk mengaktifkan notifikasi webhook.</p>
+            <button data-nav="upgrade" class="btn-primary" style="width:auto;">Upgrade ke Member</button>
+          </div>
+
+          <div id="webhookForm">
+            <div class="form-group">
+              <label for="webhookUrl">Webhook URL</label>
+              <input type="url" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." autocomplete="off" spellcheck="false">
+              <p class="subtitle">
+                Cara copy dari Discord: <b>Server Settings</b> → <b>Integrations</b> → <b>Webhooks</b> → <b>Copy Webhook URL</b>.
+              </p>
+            </div>
+
+            <div class="webhook-actions">
+              <button id="btnSaveWebhook" class="btn-primary" style="width:auto;">Save &amp; Test</button>
+              <button id="btnToggleWebhook" class="btn-secondary" style="width:auto;" aria-pressed="false">Nonaktif</button>
+            </div>
+
+            <p id="webhookStatus" class="error-msg"></p>
+          </div>
         </div>
       </div>
 
@@ -383,9 +461,10 @@
         </div>
 
         <div class="admin-tabs" style="margin-top: 20px;">
-          <button class="active" data-tab="users">👥 Users</button>
-          <button data-tab="payments">💳 Transaksi</button>
-          <button data-tab="audit">📋 Audit Log</button>
+          <button class="active" data-tab="users"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/></svg> Users</button>
+          <button data-tab="payments"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Transaksi</button>
+          <button data-tab="audit"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Audit Log</button>
+          <button data-tab="rentals"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg> Stok Rental</button>
         </div>
 
         <div id="admin-tab-users" class="panel">
@@ -411,6 +490,85 @@
             <tbody id="adminAuditBody"><tr><td colspan="5">Loading...</td></tr></tbody>
           </table>
         </div>
+
+        <div id="admin-tab-rentals" class="panel hidden">
+          <div class="rental-add-row">
+            <input type="text" id="rentalTokenInput" placeholder="Paste token bot rental (divalidasi ke Discord)..." autocomplete="off" spellcheck="false">
+            <button id="btnAddRentalStock" class="btn-primary" style="width:auto;">+ Tambah Stok</button>
+          </div>
+          <p id="rentalStockStatus" class="error-msg"></p>
+          <div style="overflow-x: auto;">
+            <table class="user-table">
+              <thead><tr><th>Bot</th><th>Token</th><th>Status</th><th>Sewa Sampai</th><th>Actions</th></tr></thead>
+              <tbody id="adminRentalBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ MONITOR (khusus admin) ============ -->
+      <div id="view-monitor" class="view hidden">
+        <div class="page-header">
+          <h1>Server Monitor</h1>
+          <p>Kesehatan server &amp; beban sistem secara real-time.</p>
+        </div>
+
+        <div class="monitor-status-row">
+          <span id="monitorStatusBadge" class="monitor-status healthy">Memuat...</span>
+          <span class="monitor-updated mono" id="monitorUpdated">-</span>
+        </div>
+
+        <div class="stats-grid monitor-stats">
+          <div class="stat-card monitor-stat">
+            <span class="stat-title">CPU</span>
+            <span class="stat-value" id="mon-cpu">0%</span>
+            <div class="monitor-bar"><span id="mon-cpu-bar"></span></div>
+            <span class="monitor-sub" id="mon-cpu-sub">- core</span>
+          </div>
+          <div class="stat-card monitor-stat">
+            <span class="stat-title">RAM</span>
+            <span class="stat-value" id="mon-ram">0%</span>
+            <div class="monitor-bar"><span id="mon-ram-bar"></span></div>
+            <span class="monitor-sub" id="mon-ram-sub">- / - MB</span>
+          </div>
+          <div class="stat-card monitor-stat">
+            <span class="stat-title">Disk</span>
+            <span class="stat-value" id="mon-disk">0%</span>
+            <div class="monitor-bar"><span id="mon-disk-bar"></span></div>
+            <span class="monitor-sub" id="mon-disk-sub">- / - GB</span>
+          </div>
+          <div class="stat-card monitor-stat">
+            <span class="stat-title">Error Rate 1 Jam</span>
+            <span class="stat-value" id="mon-error">0%</span>
+            <div class="monitor-bar"><span id="mon-error-bar"></span></div>
+            <span class="monitor-sub" id="mon-error-sub">- / - log</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Riwayat Sampel</h2>
+            <p class="panel-subtitle">CPU &amp; RAM dari sampel polling terakhir (10 detik/sampel).</p>
+          </div>
+          <svg id="monitorChart" class="monitor-chart" viewBox="0 0 600 160" preserveAspectRatio="none" role="img" aria-label="Grafik riwayat CPU dan RAM"></svg>
+          <div class="monitor-legend">
+            <span><i class="legend-dot cpu"></i> CPU</span>
+            <span><i class="legend-dot ram"></i> RAM</span>
+            <span class="monitor-legend-note">Garis putus-putus = ambang warning / critical</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-h2">Info Server</h2>
+          <div class="monitor-info-grid">
+            <div class="monitor-info-item"><span>Uptime</span><b id="mon-info-uptime">-</b></div>
+            <div class="monitor-info-item"><span>Ukuran Database</span><b id="mon-info-db">-</b></div>
+            <div class="monitor-info-item"><span>Jumlah Baris Log</span><b id="mon-info-logs">-</b></div>
+            <div class="monitor-info-item"><span>Task Running</span><b id="mon-info-tasks">-</b></div>
+            <div class="monitor-info-item"><span>Error 1 Jam</span><b id="mon-info-errors">-</b></div>
+            <div class="monitor-info-item"><span>RAM Terpakai</span><b id="mon-info-ram">-</b></div>
+          </div>
+        </div>
       </div>
 
       <!-- ============ CHAT ============ -->
@@ -422,13 +580,13 @@
 
         <div id="chatAdminLayout" class="chat-layout hidden">
           <div class="panel chat-list-panel">
-            <h3 style="font-size:14px; margin-bottom:10px;">Conversations</h3>
+            <h2 class="panel-h2">Conversations</h2>
             <div id="chatConvList"></div>
           </div>
           <div class="panel chat-box-panel">
             <div id="chatAdminHeader" class="hidden" style="padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
               <b id="chatAdminUserName">-</b>
-              <button id="btnCloseConv" class="btn-secondary" style="width:auto; padding:4px 10px; font-size:11px;">Tutup Percakapan</button>
+              <button id="btnCloseConv" class="btn-secondary" style="width:auto; padding:5px 10px; font-size:12px;">Tutup Percakapan</button>
             </div>
             <div id="chatMessages" class="chat-messages">
               <p class="empty-state">Pilih percakapan dari daftar.</p>
@@ -446,7 +604,7 @@
               <img src="https://cdn.discordapp.com/embed/avatars/0.png" id="chatAdminAvatar">
               <div class="chat-header-info">
                 <b>Admin</b>
-                <div class="status">● Online</div>
+                <div class="status"><span class="dot"></span> Online</div>
               </div>
             </div>
             <div id="chatMessagesMember" class="chat-messages">
@@ -454,19 +612,61 @@
             </div>
             <div class="chat-input-wrap">
               <input type="text" id="chatMemberInput" placeholder="Ketik pesan...">
-              <button id="btnChatMemberSend" class="btn-primary">➤</button>
+              <button id="btnChatMemberSend" class="btn-primary" title="Kirim"><svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
             </div>
           </div>
         </div>
 
         <div id="chatViewerNotice" class="hidden panel" style="text-align:center; padding:40px;">
-          <h3>🔒 Chat hanya untuk Member</h3>
+          <h2 class="panel-h2" style="display:flex; align-items:center; justify-content:center; gap:8px;"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Chat hanya untuk Member</h2>
           <p>Upgrade membership untuk ngobrol dengan admin.</p>
           <button onclick="document.querySelector('[data-target=upgrade]').click()" class="btn-primary" style="width:auto; padding:10px 20px;">Upgrade ke Member</button>
         </div>
       </div>
 
     </main>
+
+    <!-- ============ RENT ACCOUNT MODAL ============ -->
+    <div id="rentModal" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h2>Rent a Bot Account</h2>
+            <p class="subtitle" id="rentModalSubtitle">Sewa bot siap pakai — token asli disembunyikan.</p>
+          </div>
+          <button id="btnCloseRent" class="modal-close" aria-label="Tutup">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div id="rentList" class="rent-list">
+            <p class="empty-state">Memuat stok rental...</p>
+          </div>
+          <p id="rentListStatus" class="error-msg"></p>
+
+          <div id="rentPayment" class="hidden">
+            <div class="rent-order-line">
+              <span class="label">Order</span>
+              <span class="mono" id="rentOrderId">-</span>
+            </div>
+            <div class="rent-order-line">
+              <span class="label">Transfer tepat</span>
+              <span class="rent-amount" id="rentAmount">Rp 0</span>
+            </div>
+            <div id="rentQrWrap" class="pay-qr-wrap rent-qr-wrap hidden">
+              <img id="rentQr" class="pay-qr" alt="QRIS dinamis">
+            </div>
+            <pre class="qris-box" id="rentQris"></pre>
+            <div class="form-group">
+              <label>Bukti Transfer (gambar, maks 5MB)</label>
+              <input type="file" id="rentProofFile" accept="image/*">
+            </div>
+            <button id="btnUploadRentProof" class="btn-primary">Upload Bukti Transfer</button>
+            <button id="btnBackRentList" class="btn-secondary" style="margin-top: 8px;">Pilih Bot Lain</button>
+            <p id="rentStatus" class="error-msg"></p>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <script src="app.js"></script>
 </body>

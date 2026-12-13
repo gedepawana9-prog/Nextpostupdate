@@ -65,6 +65,67 @@ async function checkTokenValidity() {
   }
 }
 
+// ================= LOG RETENTION =================
+// Log pengiriman disimpan maksimal 10 hari, lalu dihapus supaya file DB
+// tidak tumbuh terus (1 akun interval 60 detik ≈ 14.400 baris/hari).
+const LOG_RETENTION_DAYS = 10;
+
+/**
+ * Hapus log yang lebih tua dari LOG_RETENTION_DAYS lalu VACUUM file DB.
+ * @returns {number} jumlah baris yang dihapus
+ */
+function pruneLogs() {
+  try {
+    // `created_at` disimpan dalam waktu LOKAL (lihat logger.localStamp),
+    // jadi pembanding '-10 days' juga harus 'localtime'. Kalau memakai
+    // datetime('now') (UTC), batasnya bergeser 7 jam untuk WIB.
+    // COALESCE dipakai karena baris sangat lama mungkin hanya punya `time`
+    // (format tampilan id-ID yang tidak bisa diparse SQLite → NULL).
+    const info = db.prepare(
+      `DELETE FROM logs
+        WHERE datetime(COALESCE(created_at, time)) < datetime('now', '-${LOG_RETENTION_DAYS} days', 'localtime')`
+    ).run();
+
+    const pruned = info.changes || 0;
+
+    // VACUUM mengembalikan ruang ke filesystem. Tidak dijalankan di dalam
+    // transaksi (SQLite melarangnya) — prepare().run() di atas sudah selesai.
+    if (pruned > 0) {
+      try {
+        db.exec('VACUUM');
+      } catch (e) {
+        logger.error(`VACUUM gagal: ${e.message}`);
+      }
+    }
+
+    console.log(`🧹 Pruned ${pruned} old logs`);
+    return pruned;
+  } catch (err) {
+    logger.error(`Prune logs gagal: ${err.message}`);
+    return 0;
+  }
+}
+
+/** Milidetik menuju jam `hour`:00 berikutnya (waktu lokal server). */
+function msUntilHour(hour) {
+  const now = new Date();
+  const next = new Date(now);
+  next.setHours(hour, 0, 0, 0);
+  if (next <= now) next.setDate(next.getDate() + 1);
+  return next.getTime() - now.getTime();
+}
+
+// Jadwalkan pruneLogs setiap hari jam 02:00.
+function schedulePruneLogs() {
+  const delay = msUntilHour(2);
+  console.log(`🧹 Prune logs dijadwalkan tiap 02:00 (pertama ${Math.round(delay / 60000)} menit lagi)`);
+
+  setTimeout(() => {
+    pruneLogs();
+    setInterval(pruneLogs, 24 * 60 * 60 * 1000);
+  }, delay);
+}
+
 function startCron() {
   expireMemberships();
   setInterval(expireMemberships, 60 * 60 * 1000);
@@ -73,6 +134,9 @@ function startCron() {
   checkTokenValidity();
   setInterval(checkTokenValidity, 6 * 60 * 60 * 1000);
 
-  logger.info('⏰ Cron aktif: expire membership (1j) + token check (6j)');
+  // Bersihkan log lama tiap hari jam 02:00
+  schedulePruneLogs();
+
+  logger.info('⏰ Cron aktif: expire membership (1j) + token check (6j) + prune logs (02:00)');
 }
-module.exports = { expireMemberships, checkTokenValidity, startCron };
+module.exports = { expireMemberships, checkTokenValidity, pruneLogs, schedulePruneLogs, startCron };

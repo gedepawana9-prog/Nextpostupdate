@@ -33,10 +33,15 @@ function getAccount(userId, accountId) {
 
 function addAccount(userId, acc) {
   const id = crypto.randomUUID();
-  db.prepare(`INSERT INTO accounts (id, user_id, token, username, tag, avatar, discord_user_id, added_at)
-              VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+  // Akun hasil sewa: token tetap disimpan, tapi flag is_rental membuat API
+  // menyembunyikan token dari user (lihat routes/accounts.js).
+  db.prepare(`INSERT INTO accounts
+              (id, user_id, token, username, tag, avatar, discord_user_id, added_at,
+               is_rental, rented_until, rental_stock_id)
+              VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .run(id, userId, acc.token, acc.username || null, acc.tag || null,
-         acc.avatar || null, acc.userIdDiscord || null, new Date().toISOString());
+         acc.avatar || null, acc.userIdDiscord || null, new Date().toISOString(),
+         acc.isRental ? 1 : 0, acc.rentedUntil || null, acc.rentalStockId || null);
   return db.prepare(`SELECT * FROM accounts WHERE id = ?`).get(id);
 }
 
@@ -58,13 +63,19 @@ function getTask(userId, accountId, channelId) {
 function upsertTask(userId, task) {
   const existing = getTask(userId, task.accountId, task.channelId);
   if (existing) {
-    db.prepare(`UPDATE tasks SET guild_id = ?, message = ?, interval = ?, random_delay = ?, running = ? WHERE user_id = ? AND account_id = ? AND channel_id = ?`)
-      .run(task.guildId ?? existing.guild_id, task.message, task.interval,
+    db.prepare(`UPDATE tasks SET guild_id = ?, guild_name = ?, channel_name = ?, message = ?, interval = ?, random_delay = ?, running = ? WHERE user_id = ? AND account_id = ? AND channel_id = ?`)
+      .run(task.guildId ?? existing.guild_id,
+           // pakai `||` (bukan `??`): route mengirim `null` saat nama tidak ada
+           // → nama lama di DB jangan ikut terhapus.
+           task.guildName || existing.guild_name,
+           task.channelName || existing.channel_name,
+           task.message, task.interval,
            task.randomDelay ?? 0, task.running ? 1 : 0, userId, task.accountId, task.channelId);
   } else {
-    db.prepare(`INSERT INTO tasks (account_id, user_id, channel_id, guild_id, message, interval, random_delay, running)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
-      .run(task.accountId, userId, task.channelId, task.guildId || null, task.message,
+    db.prepare(`INSERT INTO tasks (account_id, user_id, channel_id, guild_id, guild_name, channel_name, message, interval, random_delay, running)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .run(task.accountId, userId, task.channelId, task.guildId || null,
+           task.guildName || null, task.channelName || null, task.message,
            task.interval, task.randomDelay ?? 0, task.running ? 1 : 0);
   }
 }

@@ -4,8 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AutoPost — Discord Auto-Posting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
   <!-- LANDING VIEW -->
@@ -40,11 +45,10 @@
           <div class="lp-mockup-live">Live Stats</div>
         </div>
         <div class="lp-mockup-body">
-          <!-- Angka statis (snapshot 9 Des 2026) — perbarui manual tiap deploy.
-               Di versi lokal, angka ini diisi live oleh app.js (loadLandingStats → /api/public/stats). -->
+          <!-- Angka statis (snapshot) — perbarui manual tiap deploy. Di versi lokal diisi app.js. -->
           <div class="lp-stat"><span>Active Accounts</span><b id="lp-stat-accounts">2</b></div>
-          <div class="lp-stat"><span>Messages Sent</span><b id="lp-stat-messages">57</b></div>
-          <div class="lp-stat"><span>Success Rate</span><b id="lp-stat-rate">80.3%</b></div>
+          <div class="lp-stat"><span>Messages Sent</span><b id="lp-stat-messages">71</b></div>
+          <div class="lp-stat"><span>Success Rate</span><b id="lp-stat-rate">83.5%</b></div>
           <div class="lp-stat"><span>Active Threads</span><b id="lp-stat-threads">3</b></div>
         </div>
       </div>
@@ -54,33 +58,27 @@
       <div class="lp-features-grid">
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <h3>Instant Setup</h3>
-          <p>Connect your Discord accounts and start auto-posting in under 2 minutes. No complicated configuration needed.</p>
+          <h2>Instant Setup</h2><p>Connect your Discord accounts and start auto-posting in under 2 minutes. No complicated configuration needed.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
-          <h3>Token Safety</h3>
-          <p>Your Discord tokens are protected with end-to-end encryption and stored securely to prevent unauthorized access.</p>
+          <h2>Token Safety</h2><p>Your Discord tokens are protected with end-to-end encryption and stored securely to prevent unauthorized access.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-          <h3>Smart Scheduling</h3>
-          <p>Set custom intervals from minutes to hours. Our engine ensures your messages arrive exactly on time, every time.</p>
+          <h2>Smart Scheduling</h2><p>Set custom intervals from minutes to hours. Our engine ensures your messages arrive exactly on time, every time.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.739-8z"/></svg></div>
-          <h3>Unlimited Accounts</h3>
-          <p>No caps, no limits. Connect as many Discord accounts as you need and run them all simultaneously.</p>
+          <h2>Unlimited Accounts</h2><p>No caps, no limits. Connect as many Discord accounts as you need and run them all simultaneously.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
-          <h3>Rich Media Support</h3>
-          <p>Send text, images, and GIFs. Craft the perfect message with full media support via integrated storage.</p>
+          <h2>Rich Media Support</h2><p>Send text, images, and GIFs. Craft the perfect message with full media support via integrated storage.</p>
         </div>
         <div class="lp-card">
           <div class="lp-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
-          <h3>Real-Time Logs</h3>
-          <p>Monitor every message with detailed success and error logs. Never miss a beat with comprehensive reporting.</p>
+          <h2>Real-Time Logs</h2><p>Monitor every message with detailed success and error logs. Never miss a beat with comprehensive reporting.</p>
         </div>
       </div>
     </section>

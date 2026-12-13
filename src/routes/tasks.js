@@ -23,6 +23,7 @@ router.post('/start', (req, res) => {
   // bermasalah, config TETAP tersimpan dan kita balas 200 OK + warning.
   const result = scheduler.startTask({
     userId, accountId, token: acc.token, channelId, guildId: req.body.guildId || null,
+    guildName: req.body.guildName || null, channelName: req.body.channelName || null,
     message, interval, randomDelay: randomDelay || 0
   });
 

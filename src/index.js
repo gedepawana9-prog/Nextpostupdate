@@ -9,12 +9,16 @@ const scheduler = require('./scheduler/Scheduler');
 const storage = require('./services/storage');
 const { attachUser, checkMembershipExpired } = require('./middleware/role');
 const accountsRoute = require('./routes/accounts');
+const rentalsRoute = require('./routes/rentals');
 const tasksRoute = require('./routes/tasks');
 const paymentsRoute = require('./routes/payments');
 const authRoute = require('./routes/auth');
 const adminRoute = require('./routes/admin');
 const chatRoute = require('./routes/chat');
+const userRoute = require('./routes/user');
+const healthRoute = require('./routes/health');
 const cron = require('./utils/cron');
+const healthMonitor = require('./utils/healthMonitor');
 
 // ===== Jaring aman proses =====
 // Dulu 1 promise rejection yang tidak tertangkap bisa mematikan Node.js.
@@ -28,6 +32,62 @@ process.on('unhandledRejection', (reason) => {
 process.on('uncaughtException', (err) => {
   console.error('⚠️  Uncaught exception (proses tetap hidup):', err && err.stack ? err.stack : err);
 });
+
+// ===== Shutdown rapi (Ctrl+C / SIGTERM / reload PM2) =====
+// Tanpa ini, bot berhenti tanpa pamit → notifikasi webhook "Server dimatikan"
+// tidak pernah sampai. Urutan: antre offline → stop task → flush webhook → exit.
+let sedangShutdown = false;
+async function shutdown(signal) {
+  if (sedangShutdown) return;
+  sedangShutdown = true;
+
+  console.log(`\n⚠️  ${signal} diterima — mematikan server...`);
+  try {
+    await scheduler.shutdown(`Server dimatikan (${signal})`);
+  } catch (err) {
+    console.error('[SHUTDOWN] gagal:', err.message);
+  }
+  process.exit(0);
+}
+
+process.on('SIGINT', () => { shutdown('SIGINT'); });
+process.on('SIGTERM', () => { shutdown('SIGTERM'); });
+
+// ===== Kunci single-instance =====
+// Dua proses (mis. `node src/index.js` lalu `npm start`) sama-sama resume task
+// dari DB → pesan channel DAN embed webhook terkirim DOBEL. Di Windows dua
+// proses masih bisa bind port yang sama, jadi EADDRINUSE tidak bisa diandalkan.
+// File PID di data/ dipakai untuk mendeteksi & mencegah duplikasi itu.
+const LOCK_FILE = path.join(__dirname, '..', 'data', '.server.pid');
+(function acquireInstanceLock() {
+  try {
+    if (fs.existsSync(LOCK_FILE)) {
+      const pid = Number(fs.readFileSync(LOCK_FILE, 'utf8').trim());
+      if (pid && pid !== process.pid) {
+        let hidup = false;
+        try { process.kill(pid, 0); hidup = true; } catch { hidup = false; }
+        if (hidup) {
+          console.error(`⛔ Server lain sudah berjalan (PID ${pid}).`);
+          console.error('   Proses ini dihentikan supaya notifikasi webhook tidak dobel.');
+          console.error('   Hentikan instance lama dulu (Ctrl+C), lalu jalankan lagi.');
+          process.exit(1);
+        }
+      }
+    }
+
+    fs.mkdirSync(path.dirname(LOCK_FILE), { recursive: true });
+    fs.writeFileSync(LOCK_FILE, String(process.pid), 'utf8');
+
+    const lepasKunci = () => {
+      try {
+        if (fs.readFileSync(LOCK_FILE, 'utf8').trim() === String(process.pid)) fs.unlinkSync(LOCK_FILE);
+      } catch { /* file sudah hilang / tak terbaca → abaikan */ }
+    };
+    process.on('exit', lepasKunci);
+  } catch (err) {
+    console.warn('[LOCK] gagal membuat file kunci:', err.message);
+  }
+})();
 
 
 // ⭐ Pastikan folder data & sessions ada SEBELUM FileStore dipakai
@@ -67,6 +127,9 @@ app.use(session({
 // Rute Auth (tidak butuh login)
 app.use('/api/auth', authRoute);
 
+// Rute Health publik (tanpa login) — untuk UptimeRobot. Sangat ringan.
+app.use('/api/health', healthRoute);
+
 // ===== Middleware: didefinisikan DULU, baru dipakai =====
 const requireAuth = (req, res, next) => {
   if (!req.session.user) return res.status(401).json({ error: 'Unauthorized' });
@@ -81,10 +144,12 @@ const requireAuth = (req, res, next) => {
 
 // ===== Baru pasang routes yang memakai middleware =====
 app.use('/api/accounts', requireAuth, attachUser, accountsRoute);
+app.use('/api/rentals', requireAuth, attachUser, rentalsRoute);
 app.use('/api/tasks', requireAuth, attachUser, tasksRoute);
 app.use('/api/payments', requireAuth, attachUser, paymentsRoute);
 app.use('/api/admin', requireAuth, attachUser, adminRoute);
 app.use('/api/chat', requireAuth, attachUser, chatRoute);
+app.use('/api/user', requireAuth, attachUser, userRoute);
 
 // Info user lengkap untuk UI (badge role, banner membership)
 app.get('/api/me', requireAuth, (req, res) => {
@@ -161,5 +226,6 @@ app.listen(config.port, () => {
   console.log(`🌐 Server berjalan di http://localhost:${config.port}`);
   scheduler.resumeAll();
   cron.startCron(); // ⭐ BARU — jalankan cron expire
+  healthMonitor.startHealthMonitor(); // evaluasi beban server + alert admin tiap 60s
 });
 

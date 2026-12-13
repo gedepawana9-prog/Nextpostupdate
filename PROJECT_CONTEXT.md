@@ -34,24 +34,29 @@ selfbot-dashboard/
 │   ├── routes/
 │   │   ├── auth.js           (OAuth2: /login, /callback, /me, /logout)
 │   │   ├── accounts.js       (CRUD akun selfbot per-user, versi DB)
+│   │   ├── payments.js       (info 3 paket, order per-plan, upload bukti, approve admin)
+│   │   ├── user.js           (webhook: GET/POST /api/user/webhook + POST /test)
 │   │   └── tasks.js          (start/resume/stop/delete/list, versi DB)
 │   ├── scheduler/
 │   │   ├── ChannelTask.js    (timer + delay acak, incrementTerkirim ke DB, logSend 6 arg)
 │   │   └── Scheduler.js      (Map key accountId:channelId, listTasks dari DB, resumeAll hanya running)
 │   ├── services/
 │   │   ├── discord.js        (validateToken, getGuilds, getChannels - client cache per token)
-│   │   └── storage.js        (VERSI DB: ensureUser/getUser, CRUD accounts/tasks, incrementTerkirim)
+│   │   ├── storage.js        (VERSI DB: ensureUser/getUser, CRUD accounts/tasks, incrementTerkirim)
+│   │   ├── membership.js     (activateMembership: durasi ikut plan 30/60/90 + extend; grantTrial 1 hari sekali)
+│   │   └── webhookLogger.js  (queueWebhook batch 5 detik, warna embed, auto-disable 3x gagal)
 │   ├── utils/logger.js       (VERSI DB: logSend(channelId, status, detail, accountId, userId, message) → tabel logs)
 │   └── index.js              (Express, session FileStore, requireAuth, /api/logs query DB)
-├── .env                  (PORT, DISCORD_CLIENT_ID/SECRET, SESSION_SECRET, ADMIN_IDS, CRON_SECRET, QRIS_STATIC_TEXT, MEMBERSHIP_PRICE)
+├── .env                  (PORT, DISCORD_CLIENT_ID/SECRET, SESSION_SECRET, ADMIN_IDS, CRON_SECRET, QRIS_STATIC_TEXT, PRICE_1M/PRICE_2M/PRICE_3M, ADMIN_ALERT_WEBHOOK)
+├── .env.example          (template variabel .env, aman di-commit)
 ├── PROJECT_CONTEXT.md
 └── package.json
 🗄️ Database Schema (SQLite)
-users: discord_id (PK), username, avatar, role (admin|member|viewer, default viewer), blocked, membership_started_at, membership_expires_at, created_at
+users: discord_id (PK), username, avatar, role (admin|member|viewer, default viewer), blocked, membership_started_at, membership_expires_at, trial_used (0|1 — trial 1 hari sekali per akun), webhook_url, webhook_enabled, created_at
 accounts: id (PK), user_id (FK), token, username, tag, avatar, discord_user_id, added_at
 tasks: PRIMARY KEY (account_id, channel_id), user_id, guild_id, message, interval, random_delay, running, jumlah_terkirim
 logs: id (auto), time, channel_id, account_id, user_id, status, detail, message
-memberships: id, user_id, order_id (unique), plan, amount, status, started_at, expires_at, payment_method, created_at
+memberships: id, user_id, order_id (unique), plan (1_month|2_months|3_months|trial), amount, status, started_at, expires_at, payment_method, created_at
 payments: id, membership_id, order_id (unique), proof_path, gross_amount, status, raw_payload, paid_at, created_at
 audit_logs: id, actor_id, action, target_type, target_id, metadata (JSON), created_at
 conversations: id, user_id (UNIQUE — 1 user = 1 conversation), status, last_message_at
@@ -86,6 +91,15 @@ POST /api/tasks/resume — body: accountId, channelId (config dari DB)
 POST /api/tasks/stop — set running=0, task tersimpan
 DELETE /api/tasks — hapus permanen
 GET /api/logs — SELECT * FROM logs WHERE user_id = ? ORDER BY id DESC LIMIT 500
+GET /api/payments/info — 3 paket (plans: id/label/days/price) + qrisText + trialUsed
+POST /api/payments/order — body: plan (1m/2m/3m) → nominal & plan disimpan, order pending dipakai ulang
+POST /api/payments/upload/:orderId — upload bukti transfer (multipart, field proof)
+GET /api/payments/my — riwayat order + planLabel
+POST /api/admin/payments/:orderId/approve — aktivasi dinamis 30/60/90 hari (extend kalau masih aktif)
+POST /api/admin/users/:id/trial — trial 1 hari, hanya sekali per akun (trial_used)
+GET  /api/user/webhook — URL + status enable + flag premium
+POST /api/user/webhook — body: url dan/atau enabled (validasi https://discord.com/api/webhooks/...)
+POST /api/user/webhook/test — kirim 1 embed test ke webhook tersimpan
 🧠 Aturan & Logika Penting
 Format data DB = snake_case (channel_id, account_id, jumlah_terkirim) — Scheduler.listTasks() memetakan ke camelCase untuk response; frontend loadLogs() memakai snake_case langsung (l.channel_id, l.account_id)
 Key task Scheduler: accountId:channelId di Map
